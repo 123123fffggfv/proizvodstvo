@@ -1,0 +1,39 @@
+{% extends 'projects/base.html' %}
+
+{% block title %}Список клиентов{% endblock %}
+
+{% block content %}
+<h1>📋 Список клиентов</h1>
+<a href="{% url 'client_create' %}" class="btn btn-success" style="margin-bottom: 20px;">+ Добавить клиента</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Контактное лицо</th>
+            <th>Телефон</th>
+            <th>Email</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for client in clients %}
+        <tr>
+            <td>{{ client.id }}</td>
+            <td><a href="{% url 'client_detail' client.id %}">{{ client.name }}</a></td>
+            <td>{{ client.contact_person }}</td>
+            <td>{{ client.phone }}</td>
+            <td>{{ client.email }}</td>
+            <td>
+                <a href="{% url 'client_detail' client.id %}" class="btn btn-primary" style="padding: 5px 10px;">Просмотр</a>
+                <a href="{% url 'client_update' client.id %}" class="btn btn-warning" style="padding: 5px 10px;">Редактировать</a>
+                <a href="{% url 'client_delete' client.id %}" class="btn btn-danger" style="padding: 5px 10px;">Удалить</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">Нет клиентов</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

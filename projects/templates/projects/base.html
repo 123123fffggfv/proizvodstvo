@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Управление проектами{% endblock %}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+        /* Навигация */
+        .navbar {
+            background: #2c3e50;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .navbar a { color: white; text-decoration: none; margin-right: 20px; }
+        .navbar a:hover { color: #3498db; }
+        .navbar .brand { font-size: 20px; font-weight: bold; }
+        .navbar .right { display: flex; align-items: center; }
+        .navbar .user-info { color: #ecf0f1; margin-right: 15px; }
+        .navbar .btn { padding: 8px 16px; border-radius: 4px; border: none; cursor: pointer; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-danger { background: #e74c3c; color: white; }
+        .btn-primary { background: #3498db; color: white; }
+        .btn-warning { background: #f39c12; color: white; }
+
+        /* Сообщения */
+        .messages { margin-bottom: 20px; }
+        .alert { padding: 12px 20px; border-radius: 4px; margin-bottom: 10px; }
+        .alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .alert-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .alert-info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+
+        /* Карточки */
+        .card { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .card h2 { margin-bottom: 15px; color: #2c3e50; }
+
+        /* Таблицы */
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #34495e; color: white; }
+        tr:hover { background: #f5f5f5; }
+
+        /* Формы */
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 5px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #3498db; outline: none;
+        }
+        .btn { padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
+        .btn:hover { opacity: 0.8; }
+
+        /* Плитки статистики */
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 20px; }
+        .stat-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 8px; text-align: center; }
+        .stat-card h3 { font-size: 28px; }
+        .stat-card p { font-size: 14px; opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигация -->
+        <nav class="navbar">
+            <div>
+                <a href="/" class="brand">📊 Управление проектами</a>
+                <a href="{% url 'project_list' %}">Проекты</a>
+                <a href="{% url 'task_list' %}">Задачи</a>
+                <a href="{% url 'client_list' %}">Клиенты</a>
+                <a href="{% url 'employee_list' %}">Сотрудники</a>
+                <a href="{% url 'timelog_list' %}">Тайм-логи</a>
+            </div>
+            <div class="right">
+                {% if user.is_authenticated %}
+                    <span class="user-info">👤 {{ user.username }}</span>
+                    <a href="{% url 'logout' %}" class="btn btn-danger">Выйти</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-success">Войти</a>
+                    <a href="{% url 'register' %}" class="btn btn-primary">Регистрация</a>
+                {% endif %}
+            </div>
+        </nav>
+
+        <!-- Сообщения -->
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Контент -->
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

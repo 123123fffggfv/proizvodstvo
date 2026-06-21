@@ -1,0 +1,36 @@
+{% extends 'projects/base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<h1>Управление проектами в ООО "Профресурс"</h1>
+
+<div class="stats">
+    <div class="stat-card"><h3>{{ projects|length }}</h3><p>Проектов</p></div>
+    <div class="stat-card"><h3>{{ tasks|length }}</h3><p>Задач</p></div>
+    <div class="stat-card"><h3>{{ clients|length }}</h3><p>Клиентов</p></div>
+    <div class="stat-card"><h3>{{ employees|length }}</h3><p>Сотрудников</p></div>
+</div>
+
+<div class="card">
+    <h2>Проекты</h2>
+    <ul>
+        {% for project in projects %}
+        <li><a href="{% url 'project_detail' project.id %}">{{ project.name }}</a> - {{ project.client.name }}</li>
+        {% empty %}
+        <li>Нет проектов</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Задачи</h2>
+    <ul>
+        {% for task in tasks %}
+        <li><a href="{% url 'task_detail' task.id %}">{{ task.name }}</a> - {{ task.status }}</li>
+        {% empty %}
+        <li>Нет задач</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

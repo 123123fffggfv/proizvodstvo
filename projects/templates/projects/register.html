@@ -1,0 +1,23 @@
+{% extends 'projects/base.html' %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 0 auto;">
+    <h2>Регистрация</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <small style="color: red;">{{ field.errors }}</small>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-success">Зарегистрироваться</button>
+        <p style="margin-top: 15px;">Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+    </form>
+</div>
+{% endblock %}

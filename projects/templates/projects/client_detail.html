@@ -1,0 +1,22 @@
+{% extends 'projects/base.html' %}
+
+{% block title %}{{ client.name }}{% endblock %}
+
+{% block content %}
+<h1>📄 {{ client.name }}</h1>
+<a href="{% url 'client_list' %}" class="btn btn-primary" style="margin-bottom: 20px;">← Назад к списку</a>
+
+<div class="card" style="max-width: 700px;">
+    <div class="field"><strong>Название:</strong> {{ client.name }}</div>
+    <div class="field"><strong>Контактное лицо:</strong> {{ client.contact_person }}</div>
+    <div class="field"><strong>Телефон:</strong> {{ client.phone }}</div>
+    <div class="field"><strong>Email:</strong> {{ client.email }}</div>
+    <div class="field"><strong>ИНН:</strong> {{ client.inn }}</div>
+    <div class="field"><strong>Адрес:</strong> {{ client.address }}</div>
+    
+    <div style="margin-top: 20px;">
+        <a href="{% url 'client_update' client.id %}" class="btn btn-warning">Редактировать</a>
+        <a href="{% url 'client_delete' client.id %}" class="btn btn-danger">Удалить</a>
+    </div>
+</div>
+{% endblock %}
